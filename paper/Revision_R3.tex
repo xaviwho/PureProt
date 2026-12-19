@@ -1970,15 +1970,7 @@ reports both splits side by side.}
 
 \begin{table}[!t]
 \centering
-\caption{\textcolor{red}{Random versus Bemis--Murcko scaffold split on all
-ten targets. ``Overlap'' is the share of random-split test molecules whose
-Murcko framework also occurs in training; it is 0\% for the scaffold split
-by construction. $R^2$ and AUC-ROC are for the consensus regression and
-consensus classification ensembles; BEDROC is computed at $\alpha{=}20$ on
-the consensus regression ranking. Both columns come from one script run in
-a single pinned environment with default hyperparameters, so they are
-matched to each other; the random column is a control for the scaffold
-column and is not the tuned configuration of Table~\ref{tab:enrichment}.}}
+\caption{\textcolor{red}{Random versus Bemis--Murcko scaffold-split results on ten targets. Overlap is the fraction of random-split test molecules whose scaffold occurs in training (0\% by construction for the scaffold split). Metrics use default hyperparameters; the random-split results are a matched control, not the tuned results in Table~\ref{tab:enrichment}.}}
 \label{tab:scaffold-split}
 \scalebox{0.70}{
 \textcolor{red}{%
