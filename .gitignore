@@ -106,3 +106,6 @@ tools/geth/geth.exe
 
 # determinism/edge experiment venvs (not committed)
 experiments/.det_venvs/
+
+# Derived feature cache from scaffold_split_benchmark.py (large, regenerable)
+results/scaffold_split/_feature_cache/

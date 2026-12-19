@@ -138,14 +138,16 @@ Despite these advances, the literature still treats reproducibility and provenan
 
 \cite{luttens2025rapid} & ML-guided docking with conformal prediction & CatBoost/CP-guided triage + docking reduction & Confidence-guided screening prioritization & Not incorporated & Multi-billion compound screening & Achieves major computational reduction, but treats docking output as ranking rather than a verifiable computational claim. \\
 
-\textbf{Proposed Work: PureProtX} & \textbf{Deterministic AI--Docking consensus framework} & \textbf{Deterministic inference, canonical serialization, SHA-256 hashing, ONNX replay, Merkle batching, \rev{R2.4}{Clique-backed audit}, hybrid AI+docking consensus} & \textbf{\textcolor{black}{\rev{R1.1}{Independent hash verification; byte-identical replay only within validated, pinned configurations.}}} & \textbf{Permissioned blockchain-anchored provenance with cryptographic result attestation} & \textbf{IoT-distributed edge-to-chain scientific screening} & \textbf{Unifies deterministic execution, edge deployment, hybrid screening, and immutable provenance into a single verifiable framework.} \\
+\textcolor{red}{\cite{kanu2025pureprot}} & \textcolor{red}{PureProt (authors' prior work) -- CLI virtual screening with blockchain-logged results} & \textcolor{red}{Single SVR regressor on 2048-bit Morgan fingerprints; Lipinski rule-of-five filter; SHA-256 digest of the result JSON submitted to PureChain, one transaction per result} & \textcolor{red}{Hash match on local recomputation plus job-history replay, on the same host; no portable runtime contract and no characterisation of when replay is or is not byte-identical} & \textcolor{red}{Per-result hash logged on a permissioned ledger; no batched or amortized anchoring} & \textcolor{red}{Single-host command-line workstation} & \textcolor{red}{Establishes task-level AI\,+\,blockchain verifiability, benchmarked on one target (BRAF, $R^2{=}0.65$). Ligand-based only: no docking or AI--docking fusion, no IoT ingestion, no portable ONNX execution or cross-architecture determinism, no edge-device deployment, no Merkle batching, and no evaluation beyond a single random split.} \\
+
+\textbf{Proposed Work: PureProtX} & \textbf{Deterministic AI--Docking consensus framework} & \textbf{Deterministic inference, canonical serialization, SHA-256 hashing, ONNX replay, Merkle batching, \rev{R2.4}{Clique-backed audit}, hybrid AI+docking consensus} & \textbf{\textcolor{black}{\rev{R1.1}{Independent hash verification; byte-identical replay only within validated, pinned configurations.}}} & \textbf{Permissioned blockchain-anchored provenance with cryptographic result attestation} & \textbf{IoT-distributed edge-to-chain scientific screening} & \textbf{Unifies deterministic execution, edge deployment, hybrid screening, and immutable provenance into a single verifiable framework.} \textcolor{red}{\textbf{Relative to \cite{kanu2025pureprot}, which anchored single-model CLI predictions on one host, it adds MQTT-based IoT ingestion, a three-model consensus ensemble fused with structure-based docking, a portable ONNX runtime contract with a measured cross-architecture determinism envelope, validated ARM edge deployment, Merkle-batched anchoring, and a ten-target evaluation with scaffold-split and out-of-distribution analysis.}} \\
 
 \hline
 \end{tabular}
 }
 \end{table*}
 
-To address this gap, this paper proposes \textbf{PureProtX}, a deterministic edge inference and blockchain-audited framework for IoT-distributed scientific computation. PureProtX extends our initial work on Pureprot~\cite{kanu2025pureprot}, by integrating lightweight IoT data ingestion, deterministic AI inference, canonical result serialization, cryptographic hashing, and permissioned blockchain anchoring into a single verifiable workflow. In contrast to prior approaches that treat reproducibility, inference, and provenance as loosely connected stages, PureProtX unifies them as an end-to-end process in which scientific outputs can be generated, committed, replayed, and independently verified in a tamper-evident manner. Table~\ref{tab:related_work_comparison} positions PureProtX relative to existing AI--docking and provenance frameworks.
+To address this gap, this paper proposes \textbf{PureProtX}, a deterministic edge inference and blockchain-audited framework for IoT-distributed scientific computation. PureProtX extends our initial work on Pureprot~\cite{kanu2025pureprot}, by integrating lightweight IoT data ingestion, deterministic AI inference, canonical result serialization, cryptographic hashing, and permissioned blockchain anchoring into a single verifiable workflow. In contrast to prior approaches that treat reproducibility, inference, and provenance as loosely connected stages, PureProtX unifies them as an end-to-end process in which scientific outputs can be generated, committed, replayed, and independently verified in a tamper-evident manner. Table~\ref{tab:related_work_comparison} positions PureProtX relative to existing AI--docking and provenance frameworks\textcolor{red}{, and includes PureProt~\cite{kanu2025pureprot} as a separate row so that the increment over our own prior work is explicit. PureProt showed that a single SVR predictor, driven from a command line on one workstation, could have each screening result hashed and logged on PureChain, and that the hash could later be recomputed to detect tampering. Its scope ended there. Prediction used one ligand-based model on fingerprint features, benchmarked on a single target; there was no docking stage and therefore no AI--docking fusion. Verification was a hash comparison performed on the same machine, with no portable execution contract and no statement of the conditions under which re-execution does or does not reproduce the same bytes. Anchoring submitted one transaction per result, so provenance cost scaled linearly with the number of compounds. Nothing in that work addressed IoT ingestion, execution on resource-constrained devices, or whether predictive performance survives the removal of structural redundancy between training and test compounds. PureProtX contributes each of these, and Section~\ref{sec:results} evaluates them in turn.}
 The main contributions of this work are as follows:  
 \begin{itemize}
     \item \rev{R1.1}{We support independently verifiable re-execution
@@ -589,6 +591,23 @@ for all reported metrics.
 All curation scripts, version-pinned dependencies, and example
 deterministic JSON outputs are available in the public
 PureProtX repository.\footnote{\url{https://github.com/xaviwho/PureProt}}
+
+\textcolor{red}{A random split does not control for structural
+redundancy. Congeneric series are common in ChEMBL activity data, so
+close analogues of a training compound can appear in the test set,
+and measured test performance then partly reflects interpolation
+within a known chemical series rather than generalization to new
+chemistry. To separate these, we additionally evaluate every target
+under a Bemis--Murcko scaffold split. Each molecule is reduced to its
+Murcko framework, molecules are grouped by framework, and whole
+groups are assigned to training, validation, and test in decreasing
+group size until the same 60/20/20 proportions are reached. Because
+assignment is by group, no scaffold occurs in more than one subset,
+and a test molecule can never share its core with a training
+molecule. The procedure is deterministic given the data: groups are
+ordered by size and then by canonical scaffold SMILES, so no seed is
+involved. Section~\ref{sec:scaffold-split-results} reports both
+splits side by side.}
 
 \subsubsection{Docking Preparation}
 Receptors were curated from high-resolution PDB structures
@@ -1274,7 +1293,18 @@ gradient. All runs achieved 100\% on-chain commit success.}
 \rev{R1.1}{For the archived CHEMBL243 real-device runs, peak
 resident memory was at most 459~MB and no OOM was observed.
 These measurements concern ONNX inference, not docking or every
-target's model. The earlier hERG OOM concerned a separate
+target's model.
+\textcolor{red}{This point bears emphasis, because it bounds how the
+throughput in Fig.~\ref{fig:edge} may be read. The edge workload is the
+ligand-based ONNX inference stage alone: docking scores are produced
+offline on the x86\_64 host and supplied to the device as cached
+per-molecule values, so no Vina execution, receptor preparation, or
+conformer search takes place on the Jetson or the Raspberry~Pi. The
+reported figures are therefore the cost of deterministic edge inference
+over pre-computed docking input, and are not the cost of executing the
+complete AI--docking workflow on an edge device. On-device docking is a
+substantially heavier workload that we have not measured; establishing
+its feasibility on ARM hardware remains future work.} The earlier hERG OOM concerned a separate
 512~MB resource-capped sklearn container experiment; the new
 CHEMBL243 measurements do not retest that hERG condition.
 Throughput here excludes blockchain submission time, which is
@@ -1444,7 +1474,20 @@ transaction takes 1.9663~s, compared with 187.9944~s for
 100 individual transactions, giving a 95.6-fold reduction
 in anchoring latency. These are one-run measurements per
 batch size, not a measured asymptotic guarantee. Larger
-batches and million-compound campaigns remain untested.}
+batches and million-compound campaigns remain untested.
+\textcolor{red}{We therefore state the scope of this result
+explicitly. A single archived run per batch size is sufficient to
+demonstrate the potential benefit of amortizing one consensus
+round-trip over $N$ records, which is a structural property of
+Merkle batching rather than a tuned outcome. It is not sufficient
+to establish long-term performance stability: it carries no
+estimate of run-to-run variance, and it does not capture how the
+figure would move under sustained load, validator rotation,
+competing network traffic, or ledger growth over time. The
+95.6-fold value should accordingly be read as a single-run
+demonstration of the mechanism, not as a service-level
+expectation. Repeated runs under varying network conditions, and
+longitudinal measurement as the chain grows, remain future work.}}
 
 \textcolor{black}{Both strategies are variants of the same
 on-chain anchoring step; a fair comparison against
@@ -1916,6 +1959,108 @@ deployment default for novel targets.
 %%% ============================================================
 %%% V-J  SCAFFOLD DIVERSITY  →  FIGURE
 %%% ============================================================
+\subsection{\textcolor{red}{\textbf{Scaffold-Split Generalization}}}
+\label{sec:scaffold-split-results}
+
+\textcolor{red}{The results reported so far use the 60/20/20 random split.
+To test whether they depend on structural redundancy between training and
+test compounds, every target was re-evaluated under the Bemis--Murcko
+scaffold split of Section~\ref{sec:data}. Table~\ref{tab:scaffold-split}
+reports both splits side by side.}
+
+\begin{table}[!t]
+\centering
+\caption{\textcolor{red}{Random versus Bemis--Murcko scaffold split on all
+ten targets. ``Overlap'' is the share of random-split test molecules whose
+Murcko framework also occurs in training; it is 0\% for the scaffold split
+by construction. $R^2$ and AUC-ROC are for the consensus regression and
+consensus classification ensembles; BEDROC is computed at $\alpha{=}20$ on
+the consensus regression ranking. Both columns come from one script run in
+a single pinned environment with default hyperparameters, so they are
+matched to each other; the random column is a control for the scaffold
+column and is not the tuned configuration of Table~\ref{tab:enrichment}.}}
+\label{tab:scaffold-split}
+\scalebox{0.70}{
+\textcolor{red}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Target} & \textbf{Overlap}
+  & \multicolumn{3}{c}{\textbf{Consensus $R^2$}}
+  & \multicolumn{2}{c}{\textbf{BEDROC}}
+  & \multicolumn{2}{c}{\textbf{AUC-ROC}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & \textbf{(random)} & \textbf{Rand.} & \textbf{Scaf.} & \textbf{$\Delta$}
+ & \textbf{Rand.} & \textbf{Scaf.} & \textbf{Rand.} & \textbf{Scaf.} \\
+\midrule
+HIV-1 Protease & 68.2\% & 0.691 & 0.550 & -0.142 & 0.870 & 0.893 & 0.941 & 0.891 \\
+HIV-1 RT & 86.1\% & 0.527 & 0.250 & -0.277 & 0.891 & 0.840 & 0.892 & 0.780 \\
+HIV-1 Integrase & 84.8\% & 0.673 & 0.546 & -0.127 & 0.932 & 0.907 & 0.949 & 0.904 \\
+VEGFR2 & 79.2\% & 0.580 & 0.146 & -0.434 & 0.940 & 0.845 & 0.884 & 0.755 \\
+Adenosine A$_{2a}$ & 81.2\% & 0.698 & 0.346 & -0.352 & 0.739 & 0.819 & 0.967 & 0.808 \\
+Dopamine D$_2$ & 74.2\% & 0.504 & 0.282 & -0.222 & 0.840 & 0.484 & 0.950 & 0.838 \\
+ER$\alpha$ & 81.1\% & 0.761 & 0.338 & -0.422 & 0.918 & 0.935 & 0.959 & 0.778 \\
+PPAR$\gamma$ & 72.9\% & 0.684 & 0.439 & -0.246 & 0.959 & 0.896 & 0.924 & 0.837 \\
+Amyloid-$\beta$ A4 & 77.5\% & 0.750 & 0.057 & -0.693 & 0.753 & 0.743 & 0.968 & 0.798 \\
+hERG & 64.5\% & 0.588 & 0.345 & -0.243 & 0.806 & 0.595 & 0.907 & 0.818 \\
+\midrule
+\textbf{Mean} & 77.0\% & 0.646 & 0.330 & -0.316 & 0.865 & 0.796 & 0.934 & 0.821 \\
+\bottomrule
+\end{tabular}}}
+\end{table}
+
+\textcolor{red}{The concern is justified. Across the panel, a mean of
+77.0\% of random-split test molecules share a Murcko framework with a
+training molecule, ranging from 64.5\% (hERG) to 86.1\% (HIV-1~RT). Most
+of each random test set therefore consists of analogues of compounds the
+model has already seen, and the reported test metrics are to that extent
+measures of interpolation within known series rather than of
+generalization to new chemistry.}
+
+\textcolor{red}{Removing that redundancy degrades potency prediction
+substantially and on every target. Consensus test $R^2$ falls from a mean
+of $0.646$ to $0.330$, a mean reduction of $0.316$. The effect is uneven:
+HIV-1 integrase and HIV-1 protease retain most of their accuracy
+($-0.127$ and $-0.142$), whereas amyloid-$\beta$~A4 collapses to
+$R^2{=}0.057$ and VEGFR2 to $0.146$. The smallest dataset in the panel,
+amyloid-$\beta$~A4 at 999 compounds, degrades the most, which is
+consistent with a model that has learned a small number of series rather
+than a transferable structure--activity relationship. The ordering of the
+three regressors is preserved under both splits, and no single model is
+responsible for the drop (mean $\Delta R^2$: SVR $-0.389$, random forest
+$-0.371$, gradient boosting $-0.270$), so this is a property of the
+ligand-based representation rather than of one estimator.}
+
+\textcolor{red}{Ranking is markedly more robust than regression, which
+matters because screening consumes a ranked list rather than absolute
+predicted potencies. Consensus classification AUC-ROC falls from $0.934$
+to $0.821$, and BEDROC at $\alpha{=}20$ falls only from $0.865$ to
+$0.796$. BEDROC in fact improves on three of the ten targets, including
+ER$\alpha$ ($0.918 \rightarrow 0.935$) and HIV-1 protease
+($0.870 \rightarrow 0.893$), even as their $R^2$ falls by $0.422$ and
+$0.142$ respectively. The ensemble can therefore still place actives near
+the top of a list of unfamiliar scaffolds while predicting their
+individual potencies poorly. Two targets are exceptions worth stating:
+Dopamine~D$_2$ ($0.840 \rightarrow 0.484$) and hERG
+($0.806 \rightarrow 0.595$) lose substantial early-recognition
+performance, so robustness of ranking is a panel-level tendency and not a
+guarantee for any given target.}
+
+\textcolor{red}{Two caveats bound these numbers. First, a scaffold split
+that assigns whole frameworks largest-group-first leaves the test set
+composed of rarer scaffolds, and the active fraction shifts as a result
+(for amyloid-$\beta$~A4, from $0.68$ to $0.43$), so BEDROC and AUC are not
+computed on identically balanced sets. Second, this comparison covers the
+ligand-based ensemble only. Docking scores are cached per molecule for the
+random split's validation and test compounds, and a scaffold split
+reassigns molecules, so evaluating the hybrid score here would have
+required re-docking the reassigned compounds. We therefore make no claim
+about how hybrid $\alpha$-fusion behaves under a scaffold split; that
+measurement is left to future work. The honest summary is that the
+framework's provenance and determinism guarantees are unaffected by this
+analysis, since they concern reproducibility of a computation rather than
+its accuracy, but the predictive performance in
+Table~\ref{tab:enrichment} should be read as an in-domain result.}
+
 \subsection{\textbf{Scaffold Diversity}}
 \label{sec:scaffold-results}
 
@@ -1981,6 +2126,25 @@ Table~\ref{tab:dude} presents out-of-distribution
 performance on five DUD-E targets scored by
 ChEMBL-trained models.
 
+\textcolor{red}{The scope of this benchmark requires a precise
+statement. The ligand-based models are genuinely external to DUD-E:
+they are trained only on ChEMBL data and never see DUD-E compounds
+during fitting. The fusion weight $\alpha$, however, is selected on
+the DUD-E data itself, because no held-out DUD-E validation split is
+reserved for it. Any hybrid column in Table~\ref{tab:dude} is
+therefore an optimistic upper bound rather than a prospective result,
+and the hybrid values must not be read as independent validation of
+the hybrid model. The esr1 recovery from BEDROC~$0.000$ to $0.383$ at
+$\alpha{=}0.15$ illustrates what structure-based rescoring can
+contribute when a ligand-based model is outside its applicability
+domain; it does not demonstrate that this gain would be obtained with
+$\alpha$ chosen in advance. The defensible external claim from this
+experiment is the transfer behaviour of the ligand-based models and
+its dependence on chemical similarity, discussed below. An
+independent assessment of the hybrid score would require $\alpha$ to
+be fixed on data disjoint from the evaluation set, which we leave to
+future work.}
+
 Performance correlates near-monotonically with
 nearest-neighbour Tanimoto similarity between DUD-E
 actives and ChEMBL training compounds: hivpr and vgfr2
@@ -1990,9 +2154,10 @@ esr1 and pparg ($<0.26$) fail entirely for ligand-based
 models.
 For esr1, the hybrid score rescues performance from
 BEDROC~$0.000$ to $0.383$ at $\alpha{=}0.15$ (85\%
-docking weight), demonstrating structure-based recovery
-when ligand-based models fall completely outside their
-applicability domain.
+docking weight), \textcolor{red}{which indicates the potential for
+structure-based recovery when ligand-based models fall completely
+outside their applicability domain, subject to the upper-bound
+caveat above.}
 The pparg total failure reflects both poor chemical
 overlap and rigid-receptor limitations for PPAR$\gamma$'s
 large, flexible ligand-binding domain
@@ -2071,6 +2236,15 @@ and HIV-1~RT failures.
 Sixth, classical ML determinism, while suited to the
 framework's cryptographic requirements, may underperform
 deep learning where GPU non-determinism is acceptable.
+\textcolor{red}{Seventh, predictive accuracy is substantially
+in-domain. Under a Bemis--Murcko scaffold split, consensus $R^2$ falls
+by a mean of $0.316$ across the panel
+(Section~\ref{sec:scaffold-split-results}), so the regression numbers
+obtained on a random split should not be read as performance on novel
+chemistry. Early-recognition ranking degrades far less, which supports
+the screening use case, but the gap between the two splits is the
+honest measure of how much of the random-split result reflects
+structural redundancy in ChEMBL activity series.}
 
 
  

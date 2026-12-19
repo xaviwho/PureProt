@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[table]{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,array}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,pdftitle={PureProtX: Response to the Associate Editor and Reviewers}}
+\newenvironment{excerpt}{\begin{quote}\small\sloppy}{\end{quote}}
+\newcommand{\roomfor}[1]{\par\begingroup\dimen0=\pagegoal\advance\dimen0 by-\pagetotal\ifdim\dimen0<#1\baselineskip\newpage\fi\endgroup}
+\newcommand{\review}[2]{\roomfor{10}\bigskip\noindent\textbf{\textit{Review #1}}\quad\textit{``#2''}\par\smallskip\hrule\medskip}
+\newcommand{\reply}{\noindent\textbf{Reply:} }
+\newcommand{\loc}[1]{\roomfor{7}\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\mshead}[2]{\par\noindent\textbf{#1. #2}\par\smallskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{\fill}
+{\Large PureProtX: A Deterministic and Verifiable Edge-Inference Framework
+for IoT-Distributed Scientific Computation with Clique-Based Provenance\par}
+\vspace{0.6cm}
+{\large Manuscript Number: IoT-71168-2026.R2\par}
+\vspace{0.6cm}
+{\large Response to the Associate Editor and Reviewers\par}
+\vspace{0.6cm}
+{19 December 2026\par}
+\vspace*{\fill}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section*{To the Associate Editor}
+Dear Prof. Juan Luo,
+
+Thank you for handling our manuscript and for the decision letter dated
+19 December 2026. We are grateful to Reviewer~1 for a careful reading that
+identified both a presentational gap in our positioning against prior work
+and a methodological question about chemical generalization that we had not
+addressed. We are likewise grateful to Reviewer~2 for confirming that the
+earlier concerns, including the table cross-references, are resolved.
+
+The reviewers' comments are reproduced in italics below, followed by our
+replies in regular type. Changes in the revised manuscript are shown in
+\textcolor{red}{red}. Locations, table numbers, and section numbers refer
+to the revised manuscript; page references are PDF page positions in the
+compiled revision.
+
+Three of Reviewer~1's seven comments (3, 5, and 7) state that the manuscript
+already handles a point correctly. We have not altered the substance of those
+passages. For comments 3 and 4 the reviewer also indicates how the results
+should \emph{not} be read, and we have added explicit scope statements so
+that the limitation is carried in the manuscript rather than left to the
+reader. Comment 2 required new experimental work, which we have carried out.
+
+\begin{table}[!htbp]
+\centering
+\caption{Structural counts for the previous (R2) and revised (R3) manuscripts.}
+\begin{tabular}{lcc}
+\toprule
+Paper changes & Previous manuscript & Revised manuscript \\
+\midrule
+Number of pages & 18 & 20 \\
+Number of figures & 13 & 13 \\
+Number of numbered tables & 14 & 15 \\
+Number of algorithms & 3 & 3 \\
+Number of references & 34 & 34 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+
+\review{AE}{The authors should revise the manuscript minorly according to the reviewer comments, particularly by strengthening the distinction from PureProt in Table I, adding scaffold-based evaluation, and clarifying the scope of the DUD-E validation, edge-deployment throughput, and Merkle batching results.}
+
+\reply We have addressed all five items. Table~A lists them with their
+locations. The scaffold-based evaluation is new experimental work: all ten
+targets were re-trained and re-evaluated under a Bemis--Murcko scaffold
+split, and the outcome is reported in the new Section~V-K and
+Table~XIV. The remaining four items are scope statements that bound how the
+existing results may be interpreted.
+
+\begin{center}
+\textbf{Table A: Summary of the revisions in this round.}\par\smallskip
+\small
+\begin{tabular}{@{}p{2.4cm}p{3.1cm}p{8.6cm}@{}}
+\toprule
+Item & Location & Change in the revised manuscript \\
+\midrule
+Distinction from PureProt & Table~I, Section~II (p.~2--3) & PureProt~[23] added as its own row; its mechanism, verification model, and limits stated; the increment claimed by PureProtX made explicit in the proposed-work row and in the prose. \\
+\addlinespace
+Scaffold-based evaluation & Sections~III-C and V-K, Table~XIV (p.~6, 16--17) & New Bemis--Murcko scaffold split on all ten targets, reported against the random split, with the resulting limitation added to Section~V-O (p.~18). \\
+\addlinespace
+DUD-E scope & Section~V-M (p.~16) & States that $\alpha$ is fitted on DUD-E itself, so hybrid columns are an upper bound and not independent validation. \\
+\addlinespace
+Edge throughput scope & Section~V-A (p.~10) & States that docking scores are computed offline and cached, so the measured throughput is not the cost of the complete AI--docking workflow on an edge device. \\
+\addlinespace
+Merkle batching scope & Section~V-D (p.~12) & States that a single archived run per batch size demonstrates the mechanism but establishes no long-term performance stability. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One consequence of adding Table~XIV should be noted for the editor's
+convenience: the DUD-E table, previously Table~XIV, is now Table~XV. All
+table references in the manuscript are generated automatically by
+\LaTeX{} cross-reference, as adopted in the previous round, so this
+renumbering propagated without manual intervention. We re-verified every
+table and figure reference against the caption of the item it cites, and
+all resolve correctly.
+
+\clearpage
+\section*{To Reviewer \#1}
+We thank the reviewer for a detailed and constructive reading. Comments~1
+and~2 identified genuine gaps and have led to substantive changes, including
+a new experiment. Comments~3, 4, and~6 concern how results should be
+interpreted, and we have written those bounds into the manuscript.
+Comments~5 and~7 confirm existing treatment and are addressed without
+substantive change.
+
+\review{1.1}{Novelty: The manuscript should distinguish its contribution more explicitly from the authors' earlier PureProt work [23], particularly in Table I.}
+
+\reply We accept this. PureProt~[23] was cited in the text but had no row in
+Table~I, so a reader comparing PureProtX against the literature could not see
+what separates it from our own prior work. This was an omission on our part
+and we have corrected it.
+
+PureProt is now a row in Table~I, described on the same axes as every other
+entry. In summary, PureProt used a single SVR regressor over 2048-bit Morgan
+fingerprints with a Lipinski rule-of-five filter; it submitted one
+transaction per screening result, carrying the SHA-256 digest of the result
+JSON; verification was a local hash recomputation together with job-history
+replay on the same machine; and it was benchmarked on a single target
+(BRAF, $R^2{=}0.65$) from a command-line tool on one workstation.
+
+What PureProtX adds is therefore not a refinement of the same system but a
+different set of capabilities, each of which is evaluated in this
+manuscript: MQTT-based IoT ingestion; a three-model consensus ensemble fused
+with structure-based docking rather than a single ligand-based predictor; a
+portable ONNX execution contract with a measured cross-architecture
+determinism envelope, where PureProt made no statement about when
+re-execution reproduces the same bytes; validated deployment on real ARM
+edge hardware rather than a single workstation; Merkle-batched anchoring,
+where PureProt's per-result transaction model made provenance cost scale
+linearly with the number of compounds; and a ten-target evaluation that now
+includes both scaffold-split and out-of-distribution analysis.
+
+\loc{(a) Page 2--3, Table I: PureProt added as a separate row}
+\begin{excerpt}
+\mshead{II}{Background and Related Works}
+\textbf{Table I, new row.}
+
+\textcolor{red}{[23] $\mid$ PureProt (authors' prior work) --- CLI virtual
+screening with blockchain-logged results $\mid$ Single SVR regressor on
+2048-bit Morgan fingerprints; Lipinski rule-of-five filter; SHA-256 digest
+of the result JSON submitted to PureChain, one transaction per result $\mid$
+Hash match on local recomputation plus job-history replay, on the same host;
+no portable runtime contract and no characterisation of when replay is or is
+not byte-identical $\mid$ Per-result hash logged on a permissioned ledger;
+no batched or amortized anchoring $\mid$ Single-host command-line
+workstation $\mid$ Establishes task-level AI\,+\,blockchain verifiability,
+benchmarked on one target (BRAF, $R^2{=}0.65$). Ligand-based only: no
+docking or AI--docking fusion, no IoT ingestion, no portable ONNX execution
+or cross-architecture determinism, no edge-device deployment, no Merkle
+batching, and no evaluation beyond a single random split.}
+\end{excerpt}
+
+\loc{(b) Page 3, Section II: the increment stated in the prose}
+\begin{excerpt}
+\mshead{II}{Background and Related Works}
+
+\textcolor{red}{PureProt showed that a single SVR predictor, driven from a
+command line on one workstation, could have each screening result hashed and
+logged on PureChain, and that the hash could later be recomputed to detect
+tampering. Its scope ended there. [\ldots] Anchoring submitted one
+transaction per result, so provenance cost scaled linearly with the number
+of compounds. Nothing in that work addressed IoT ingestion, execution on
+resource-constrained devices, or whether predictive performance survives the
+removal of structural redundancy between training and test compounds.}
+\end{excerpt}
+
+\review{1.2}{Dataset generalization: The 60/20/20 random split may place structurally similar compounds in different subsets. Scaffold-based evaluation would provide stronger evidence of chemical generalization.}
+
+\reply We agree, and we have carried out the suggested evaluation. We also
+note at the outset that the reviewer's premise is correct and that the effect
+is large: it is not a marginal correction.
+
+All ten targets were re-trained and re-evaluated under a Bemis--Murcko
+scaffold split. Each molecule is reduced to its Murcko framework, molecules
+are grouped by framework, and whole groups are assigned to train, validation,
+and test in decreasing group size until the same 60/20/20 proportions are
+reached. Because assignment is by group, no scaffold occurs in more than one
+subset and a test molecule can never share its core with a training molecule.
+The procedure is deterministic given the data, with groups ordered by size
+and then by canonical scaffold SMILES, so no seed is involved. The method is
+described in Section~III-C and the results in the new Section~V-K and
+Table~XIV.
+
+First, the extent of the redundancy. Across the panel, a mean of 77.0\% of
+random-split test molecules share a Murcko framework with a training
+molecule, ranging from 64.5\% (hERG) to 86.1\% (HIV-1~RT). The majority of
+each random test set therefore consists of analogues of compounds already
+seen in training, exactly as the reviewer anticipated.
+
+Second, the effect on performance. Consensus test $R^2$ falls on every
+target, from a panel mean of $0.646$ to $0.330$, a mean reduction of
+$0.316$. The degradation is uneven: HIV-1 integrase and HIV-1 protease
+retain most of their accuracy ($-0.127$ and $-0.142$), whereas
+amyloid-$\beta$~A4 collapses to $R^2{=}0.057$ and VEGFR2 to $0.146$. The
+ordering of the three regressors is preserved under both splits and no
+single estimator is responsible (mean $\Delta R^2$: SVR $-0.389$, random
+forest $-0.371$, gradient boosting $-0.270$), which indicates a property of
+the ligand-based representation rather than of one model.
+
+Third, and in our view the most useful finding, ranking is considerably more
+robust than regression. Consensus classification AUC-ROC falls from $0.934$
+to $0.821$, and BEDROC at $\alpha{=}20$ falls only from $0.865$ to $0.796$.
+BEDROC improves on three of ten targets, including ER$\alpha$
+($0.918 \rightarrow 0.935$) even as its $R^2$ falls by $0.422$. Since virtual
+screening consumes a ranked list rather than absolute predicted potencies,
+this supports the screening use case while confirming that the random-split
+regression numbers are in-domain results. We also state the two targets that
+contradict the trend, Dopamine~D$_2$ and hERG, whose BEDROC falls
+substantially.
+
+Two caveats are stated in the manuscript. A largest-group-first scaffold
+split leaves rarer scaffolds in the test set, so the active fraction shifts
+and the ranking metrics are not computed on identically balanced sets.
+Separately, this comparison covers the ligand-based ensemble only: docking
+scores are cached per molecule for the random split's validation and test
+compounds, and a scaffold split reassigns molecules, so evaluating hybrid
+$\alpha$-fusion would have required re-docking the reassigned compounds. We
+make no claim about hybrid behaviour under a scaffold split and identify that
+measurement as future work.
+
+For transparency about provenance, the benchmark is a new script,
+\nolinkurl{experiments/scaffold_split_benchmark.py}, which computes both
+splits in a single run from the same featurization and model configuration;
+its outputs, including input file hashes and library versions, are archived
+under \nolinkurl{results/scaffold_split/}. Because both columns of
+Table~XIV come from that one run with default hyperparameters, they are
+matched to each other, and we state in the caption that the random column is
+a control for the scaffold column rather than the tuned configuration
+reported in Table~XIII.
+
+\loc{(a) Page 6, Section III-C: scaffold split methodology}
+\begin{excerpt}
+\mshead{III-C}{Data Preparation and Curation}
+
+\textcolor{red}{A random split does not control for structural redundancy.
+Congeneric series are common in ChEMBL activity data, so close analogues of
+a training compound can appear in the test set, and measured test
+performance then partly reflects interpolation within a known chemical
+series rather than generalization to new chemistry. To separate these, we
+additionally evaluate every target under a Bemis--Murcko scaffold split.
+[\ldots] Because assignment is by group, no scaffold occurs in more than one
+subset, and a test molecule can never share its core with a training
+molecule.}
+\end{excerpt}
+
+\loc{(b) Page 16--17, Section V-K and Table XIV: results}
+\begin{excerpt}
+\mshead{V-K}{Scaffold-Split Generalization}
+
+\textcolor{red}{The concern is justified. Across the panel, a mean of 77.0\%
+of random-split test molecules share a Murcko framework with a training
+molecule, ranging from 64.5\% (hERG) to 86.1\% (HIV-1~RT). [\ldots] Removing
+that redundancy degrades potency prediction substantially and on every
+target. Consensus test $R^2$ falls from a mean of $0.646$ to $0.330$
+[\ldots]. Ranking is markedly more robust than regression, which matters
+because screening consumes a ranked list rather than absolute predicted
+potencies.}
+
+\medskip
+\textbf{Table XIV (abridged: panel means).}\par\smallskip
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+ & Overlap & \multicolumn{2}{c}{Consensus $R^2$} & \multicolumn{2}{c}{BEDROC} & AUC-ROC \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & (random) & Rand. & Scaf. & Rand. & Scaf. & Rand.\,/\,Scaf. \\
+\midrule
+Mean & 77.0\% & 0.646 & 0.330 & 0.865 & 0.796 & 0.934\,/\,0.821 \\
+\bottomrule
+\end{tabular}
+\end{excerpt}
+
+\review{1.3}{External validation: The DUD-E fusion weights are optimized using DUD-E data. The authors correctly label these results as upper-bound estimates, but they should not be interpreted as independent validation of the hybrid model.}
+
+\reply We agree with the reviewer's reading and thank them for confirming
+that the labelling is correct. Because the distinction matters for how the
+result is cited, we have made it explicit in the body text rather than
+leaving it to the table caption alone.
+
+The added passage separates the two claims. The ligand-based models are
+genuinely external to DUD-E: they are trained only on ChEMBL data and never
+see DUD-E compounds during fitting, so their transfer behaviour and its
+dependence on chemical similarity is a defensible external result. The
+fusion weight $\alpha$, by contrast, is selected on the DUD-E data itself,
+because no held-out DUD-E split is reserved for it. Any hybrid column is
+therefore an optimistic upper bound and must not be read as independent
+validation of the hybrid model. We have also softened the esr1 sentence,
+which previously read as a demonstration, to state that it indicates the
+potential for structure-based recovery subject to that caveat, and we note
+that an independent assessment would require $\alpha$ to be fixed on data
+disjoint from the evaluation set.
+
+\loc{Page 16, Section V-M: explicit scope of the DUD-E benchmark}
+\begin{excerpt}
+\mshead{V-M}{DUD-E External Validation}
+
+\textcolor{red}{The scope of this benchmark requires a precise statement.
+The ligand-based models are genuinely external to DUD-E [\ldots]. The fusion
+weight $\alpha$, however, is selected on the DUD-E data itself, because no
+held-out DUD-E validation split is reserved for it. Any hybrid column in
+Table~XV is therefore an optimistic upper bound rather than a prospective
+result, and the hybrid values must not be read as independent validation of
+the hybrid model.}
+\end{excerpt}
+
+\review{1.4}{Edge deployment: The hardware evaluation focuses on ONNX inference, while docking scores are generated offline and cached. The measured throughput should therefore not be interpreted as the cost of executing the complete AI--docking workflow on the edge devices.}
+
+\reply The reviewer is correct, and we have stated this directly. The
+previous text noted only that the measurements ``concern ONNX inference, not
+docking'', which was accurate but too easily overlooked next to a throughput
+figure.
+
+The revised passage states that the edge workload is the ligand-based ONNX
+inference stage alone; that docking scores are produced offline on the
+x86\_64 host and supplied to the device as cached per-molecule values; and
+that no Vina execution, receptor preparation, or conformer search takes place
+on the Jetson or the Raspberry~Pi. It then draws the conclusion the reviewer
+asks for: the reported figures are the cost of deterministic edge inference
+over pre-computed docking input, and are not the cost of executing the
+complete AI--docking workflow on an edge device. We identify on-device
+docking as a substantially heavier workload that we have not measured and
+whose feasibility on ARM hardware remains future work.
+
+\loc{Page 10, Section V-A: scope of the measured edge throughput}
+\begin{excerpt}
+\mshead{V-A}{Edge Node Performance}
+
+\textcolor{red}{This point bears emphasis, because it bounds how the
+throughput in Fig.~4 may be read. The edge workload is the ligand-based ONNX
+inference stage alone: docking scores are produced offline on the x86\_64
+host and supplied to the device as cached per-molecule values, so no Vina
+execution, receptor preparation, or conformer search takes place on the
+Jetson or the Raspberry~Pi. The reported figures are therefore the cost of
+deterministic edge inference over pre-computed docking input, and are not
+the cost of executing the complete AI--docking workflow on an edge device.}
+\end{excerpt}
+
+\review{1.5}{Hybrid screening: The Wilcoxon test reports $p=1.000$ for the five non-tied target pairs. The manuscript appropriately avoids claiming statistically significant overall superiority of hybrid scoring.}
+
+\reply We thank the reviewer for confirming this. No change was required and
+none has been made. We note that the new scaffold-split analysis under
+comment~2 is consistent with this restraint: it likewise reports where
+performance does not hold up, including the two targets whose
+early-recognition performance degrades substantially under a scaffold split.
+
+\review{1.6}{Merkle batching: The reported 95.6-fold reduction is based on one archived measurement per batch size. It demonstrates the potential benefit of batching but does not establish long-term performance stability.}
+
+\reply We agree and have adopted the reviewer's distinction in the
+manuscript. The previous text stated that these were one-run measurements
+and not an asymptotic guarantee, but it did not say what a single run cannot
+establish.
+
+The revised passage states that one archived run per batch size suffices to
+demonstrate the potential benefit, because amortizing one consensus
+round-trip over $N$ records is a structural property of Merkle batching
+rather than a tuned outcome; and that it does not establish long-term
+performance stability, since it carries no estimate of run-to-run variance
+and does not capture behaviour under sustained load, validator rotation,
+competing network traffic, or ledger growth. We now ask that the 95.6-fold
+value be read as a single-run demonstration of the mechanism rather than a
+service-level expectation, and identify repeated runs under varying network
+conditions and longitudinal measurement as future work.
+
+\loc{Page 12, Section V-D: scope of the batching result}
+\begin{excerpt}
+\mshead{V-D}{Blockchain Scalability and Merkle Efficiency}
+
+\textcolor{red}{A single archived run per batch size is sufficient to
+demonstrate the potential benefit of amortizing one consensus round-trip
+over $N$ records, which is a structural property of Merkle batching rather
+than a tuned outcome. It is not sufficient to establish long-term
+performance stability: it carries no estimate of run-to-run variance, and it
+does not capture how the figure would move under sustained load, validator
+rotation, competing network traffic, or ledger growth over time. The
+95.6-fold value should accordingly be read as a single-run demonstration of
+the mechanism, not as a service-level expectation.}
+\end{excerpt}
+
+\review{1.7}{PoA2 validation: The production network uses standard Clique consensus, whereas the proposed PoA2 controller is evaluated separately on a local testnet. The manuscript now makes this distinction appropriately.}
+
+\reply We thank the reviewer for confirming this. No change was required and
+none has been made. We have taken care that the revisions in this round do
+not reopen the distinction: in particular, the new PureProt row in Table~I
+describes that system's ledger only as a permissioned ledger with per-result
+hash logging, and does not attribute any consensus claim to it.
+
+\clearpage
+\section*{To Reviewer \#2}
+We thank the reviewer for confirming that the comments from the previous
+rounds, including the table cross-reference inconsistencies, have been
+satisfactorily addressed and are consistent with our response letter.
+
+\review{2.1}{The authors have satisfactorily addressed the comments raised in the previous review rounds. The remaining table cross-reference inconsistencies have been corrected, and the revisions are consistent with the explanations provided in the response letter. I have no further comments.}
+
+\reply We are grateful for this assessment. One change in the present round
+affects table numbering and we record it here for completeness: the new
+scaffold-split results table is inserted as Table~XIV, and the DUD-E table
+moves from Table~XIV to Table~XV. Following the correction adopted in the
+previous round, every table reference in the manuscript is now an automatic
+\LaTeX{} cross-reference rather than a typed numeral, so this renumbering
+propagated without manual intervention. We nonetheless repeated the full
+check: every table and figure reference was verified against the caption of
+the item it cites, no reference is undefined, and every numbered table and
+figure is cited in the text.
+
+\bigskip
+We thank the Associate Editor and both reviewers for their careful
+evaluation across all three rounds. Reviewer~1's comment on scaffold-based
+evaluation in particular has improved the manuscript, since it identified a
+property of the data that materially affects how our predictive results
+should be interpreted, and the revised manuscript now reports that effect
+rather than leaving it unmeasured.
+
+\medskip
+Sincerely,\\
+The Authors
+\end{document}

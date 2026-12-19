@@ -1,0 +1,63 @@
+{
+  "generated": "2026-12-19T09:49:50",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "rdkit": "2025.09.4",
+  "numpy": "2.5.1",
+  "pandas": "2.2.3",
+  "random_seed": 42,
+  "activity_threshold": 6.0,
+  "inputs": {
+    "CHEMBL243": {
+      "file": "chembl243_prepared_data.csv",
+      "sha256": "ae60cb67d579a4c21d83b349d8ac520d567f9337a7adb6787f5ad76d2d0b1f0f",
+      "n_molecules": 3444
+    },
+    "CHEMBL247": {
+      "file": "chembl247_data.csv",
+      "sha256": "cb04746d68b2b6b550d1e2dc0b25ab39e942b98c5667c4c49e1a6e12ca9f498f",
+      "n_molecules": 10308
+    },
+    "CHEMBL3471": {
+      "file": "chembl3471_data.csv",
+      "sha256": "913408ab877694b231d762beba4a291717c55b3b6df9539a6b96908cd1630157",
+      "n_molecules": 7879
+    },
+    "CHEMBL279": {
+      "file": "chembl279_prepared_data.csv",
+      "sha256": "71c7f1214432e2f0d0d5d8fe7a82e17d209872f99706151f57c539275796cb99",
+      "n_molecules": 14008
+    },
+    "CHEMBL251": {
+      "file": "modeling/data/chembl251_data.csv",
+      "sha256": "3199768b2454e821c83686fd5d5afe2b4361d6de15413e821cbbf00e03a1b088",
+      "n_molecules": 2126
+    },
+    "CHEMBL217": {
+      "file": "modeling/data/chembl217_data.csv",
+      "sha256": "5d55581e107b48fd80265ee53d0f52a1fde08c845f247cfa981f925b289a7873",
+      "n_molecules": 1570
+    },
+    "CHEMBL1862": {
+      "file": "modeling/data/chembl1862_data.csv",
+      "sha256": "2e58d0d38d2b38cfffbf9c6b69f13fbcfed04b26588b951c1c5a474bf3a63ed8",
+      "n_molecules": 5156
+    },
+    "CHEMBL4005": {
+      "file": "modeling/data/chembl4005_data.csv",
+      "sha256": "8d8c647dee28883421364c1da247611a366168f8db8f229eea5599cc76ca396f",
+      "n_molecules": 9723
+    },
+    "CHEMBL2487": {
+      "file": "modeling/data/chembl_2487_data.csv",
+      "sha256": "3bd7d30a9ceed0c10723c6d73f531d1b6f0aff6e9538bc48a10348b0fb43c2b8",
+      "n_molecules": 999
+    },
+    "CHEMBL240": {
+      "file": "modeling/data/chembl240_data.csv",
+      "sha256": "8fdf24a592cd26268cd2e4228e19a2e9920f8b43b6260bd125eb593c4c7aa5ba",
+      "n_molecules": 16640
+    }
+  },
+  "scikit_learn": "1.8.0"
+}
