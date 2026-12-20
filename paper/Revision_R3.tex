@@ -1883,6 +1883,38 @@ PPAR$\gamma$       & Nuclear receptor & 0.622 & Weakest \\
 \end{tabular}}
 \end{table}
 
+\begin{table}[!htbp]
+\centering
+\caption{\textcolor{red}{Random versus Bemis--Murcko scaffold-split results on ten targets. Overlap is the fraction of random-split test molecules whose scaffold occurs in training (0\% by construction for the scaffold split). Metrics use default hyperparameters; the random-split results are a matched control, not the tuned results in Table~\ref{tab:enrichment}.}}
+\label{tab:scaffold-split}
+\scalebox{0.70}{
+\textcolor{red}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Target} & \textbf{Overlap}
+  & \multicolumn{3}{c}{\textbf{Consensus $R^2$}}
+  & \multicolumn{2}{c}{\textbf{BEDROC}}
+  & \multicolumn{2}{c}{\textbf{AUC-ROC}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & \textbf{(random)} & \textbf{Rand.} & \textbf{Scaf.} & \textbf{$\Delta$}
+ & \textbf{Rand.} & \textbf{Scaf.} & \textbf{Rand.} & \textbf{Scaf.} \\
+\midrule
+HIV-1 Protease & 68.2\% & 0.691 & 0.550 & -0.142 & 0.870 & 0.893 & 0.941 & 0.891 \\
+HIV-1 RT & 86.1\% & 0.527 & 0.250 & -0.277 & 0.891 & 0.840 & 0.892 & 0.780 \\
+HIV-1 Integrase & 84.8\% & 0.673 & 0.546 & -0.127 & 0.932 & 0.907 & 0.949 & 0.904 \\
+VEGFR2 & 79.2\% & 0.580 & 0.146 & -0.434 & 0.940 & 0.845 & 0.884 & 0.755 \\
+Adenosine A$_{2a}$ & 81.2\% & 0.698 & 0.346 & -0.352 & 0.739 & 0.819 & 0.967 & 0.808 \\
+Dopamine D$_2$ & 74.2\% & 0.504 & 0.282 & -0.222 & 0.840 & 0.484 & 0.950 & 0.838 \\
+ER$\alpha$ & 81.1\% & 0.761 & 0.338 & -0.422 & 0.918 & 0.935 & 0.959 & 0.778 \\
+PPAR$\gamma$ & 72.9\% & 0.684 & 0.439 & -0.246 & 0.959 & 0.896 & 0.924 & 0.837 \\
+Amyloid-$\beta$ A4 & 77.5\% & 0.750 & 0.057 & -0.693 & 0.753 & 0.743 & 0.968 & 0.798 \\
+hERG & 64.5\% & 0.588 & 0.345 & -0.243 & 0.806 & 0.595 & 0.907 & 0.818 \\
+\midrule
+\textbf{Mean} & 77.0\% & 0.646 & 0.330 & -0.316 & 0.865 & 0.796 & 0.934 & 0.821 \\
+\bottomrule
+\end{tabular}}}
+\end{table}
+
 % --- Enrichment table ---
 \begin{table*}[!t]
 \centering
@@ -1955,37 +1987,7 @@ rather than a claim of universal superiority.
 The LOTO $\alpha{=}0.935{\pm}0.039$ provides a principled
 deployment default for novel targets.
 
-\begin{table}[!htbp]
-\centering
-\caption{\textcolor{red}{Random versus Bemis--Murcko scaffold-split results on ten targets. Overlap is the fraction of random-split test molecules whose scaffold occurs in training (0\% by construction for the scaffold split). Metrics use default hyperparameters; the random-split results are a matched control, not the tuned results in Table~\ref{tab:enrichment}.}}
-\label{tab:scaffold-split}
-\scalebox{0.70}{
-\textcolor{red}{%
-\begin{tabular}{@{}lcccccccc@{}}
-\toprule
-\textbf{Target} & \textbf{Overlap}
-  & \multicolumn{3}{c}{\textbf{Consensus $R^2$}}
-  & \multicolumn{2}{c}{\textbf{BEDROC}}
-  & \multicolumn{2}{c}{\textbf{AUC-ROC}} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
- & \textbf{(random)} & \textbf{Rand.} & \textbf{Scaf.} & \textbf{$\Delta$}
- & \textbf{Rand.} & \textbf{Scaf.} & \textbf{Rand.} & \textbf{Scaf.} \\
-\midrule
-HIV-1 Protease & 68.2\% & 0.691 & 0.550 & -0.142 & 0.870 & 0.893 & 0.941 & 0.891 \\
-HIV-1 RT & 86.1\% & 0.527 & 0.250 & -0.277 & 0.891 & 0.840 & 0.892 & 0.780 \\
-HIV-1 Integrase & 84.8\% & 0.673 & 0.546 & -0.127 & 0.932 & 0.907 & 0.949 & 0.904 \\
-VEGFR2 & 79.2\% & 0.580 & 0.146 & -0.434 & 0.940 & 0.845 & 0.884 & 0.755 \\
-Adenosine A$_{2a}$ & 81.2\% & 0.698 & 0.346 & -0.352 & 0.739 & 0.819 & 0.967 & 0.808 \\
-Dopamine D$_2$ & 74.2\% & 0.504 & 0.282 & -0.222 & 0.840 & 0.484 & 0.950 & 0.838 \\
-ER$\alpha$ & 81.1\% & 0.761 & 0.338 & -0.422 & 0.918 & 0.935 & 0.959 & 0.778 \\
-PPAR$\gamma$ & 72.9\% & 0.684 & 0.439 & -0.246 & 0.959 & 0.896 & 0.924 & 0.837 \\
-Amyloid-$\beta$ A4 & 77.5\% & 0.750 & 0.057 & -0.693 & 0.753 & 0.743 & 0.968 & 0.798 \\
-hERG & 64.5\% & 0.588 & 0.345 & -0.243 & 0.806 & 0.595 & 0.907 & 0.818 \\
-\midrule
-\textbf{Mean} & 77.0\% & 0.646 & 0.330 & -0.316 & 0.865 & 0.796 & 0.934 & 0.821 \\
-\bottomrule
-\end{tabular}}}
-\end{table}
+
 %%% ============================================================
 %%% V-J  SCAFFOLD DIVERSITY  →  FIGURE
 %%% ============================================================
